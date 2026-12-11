@@ -14,7 +14,7 @@ The tools come from the podstow MCP server at `https://mcp.podstow.app/`. The us
 - `submit_url`: the user wants to listen to a web page. Pass a complete `https://` URL to a publicly readable article. Uses one article from the user's quota.
 - `submit_text`: the user wants to listen to text you wrote, such as a summary, a research report or a digest. Send plain text, not Markdown, with a short title; the feed shows it as `[AI] <title>`. Set `lang` (`en`, `de`, `fr` and so on) when you know the language. Uses one article from the user's quota.
 
-Both return the user's quota and whether they are set up to listen. Don't call `get_account` before submitting to check either.
+Both return whether the user is set up to listen, and a call over the quota is refused with `quota_exceeded`, so don't call `get_account` before submitting.
 
 ## Reading back
 
@@ -30,4 +30,4 @@ Read calls do not use the quota.
 
 ## Errors
 
-A refused call returns a JSON object with `class`, `code` and `message`. Retry only when `class` is `retriable`: up to three attempts, backing off from 500 ms, waiting no longer than `retryAfterMs` when it is given. Tell the user about a `fatal` error without retrying. On `quota_exceeded`, tell the user when the limit lifts (`resetsAt`) and how to lift it sooner (`unblock`, at `upgradeUrl`).
+A tool that refuses a call returns a result with `isError: true` whose text is a JSON object with `class`, `code` and `message`. A request refused before the tool runs (sign-in, scope, rate limit) is a JSON-RPC error carrying the same object as its `data`. Retry only when `class` is `retriable`: up to three attempts, backing off from 500 ms, waiting no longer than `retryAfterMs` when it is given. Tell the user about a `fatal` error without retrying. On `quota_exceeded`, tell the user when the limit lifts (`resetsAt`, when present) and how to lift it sooner (`unblock`, at `upgradeUrl`).
