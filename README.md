@@ -9,6 +9,8 @@ podstow is a hosted service. This repository holds its documentation. It contain
 - **Docs:** <https://podstow.com/assistants/?utm_source=github&utm_medium=readme&utm_campaign=mcp-listing>
 - **Account:** created when you first sign in. 5 articles a week are free, no card required.
 
+This repository is also a plugin. `.plugin/plugin.json` describes it, `mcp.json` adds the server to a client that installs plugins, and `skills/podstow/SKILL.md` tells an agent when to call each tool. Directories that scan a repository for this layout, such as the Grok Build Directory, list it from these files.
+
 ## What it does
 
 podstow turns the things you mean to read into a private podcast. A connected assistant can send a web article, or text it wrote itself (a summary, a research report, a digest), to your feed. podstow narrates it word for word with natural text to speech and publishes it as an episode. You listen in podstow, or in Apple Podcasts, Overcast, Pocket Casts or any other podcast app.
