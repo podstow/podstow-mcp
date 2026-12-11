@@ -1,0 +1,20 @@
+{
+  "name": "podstow",
+  "displayName": "Podstow",
+  "description": "Text to speech MCP server: send articles or AI-written text to a private podcast RSS feed.",
+  "version": "1.0.0",
+  "logo": "https://podstow.com/shared/icons/icon-512.png",
+  "homepage": "https://podstow.com/assistants/?utm_source=grok-build-directory&utm_medium=directory&utm_campaign=mcp-listing",
+  "license": "MIT",
+  "keywords": [
+    "text-to-speech",
+    "podcast",
+    "rss",
+    "read-later",
+    "audio"
+  ],
+  "author": {
+    "name": "podstow",
+    "url": "https://podstow.com"
+  }
+}

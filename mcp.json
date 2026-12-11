@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "podstow": {
+      "type": "http",
+      "url": "https://mcp.podstow.app/"
+    }
+  }
+}

@@ -2,12 +2,14 @@
 
 Text to speech MCP server: send web articles or AI-written text to a private podcast RSS feed, and listen in podstow or any podcast app.
 
-podstow is a hosted service. This repository holds its documentation. It contains no server code and there is nothing to install: point your assistant at the endpoint and sign in.
+podstow is a hosted service. This repository holds its documentation. It contains no server code and there is nothing to run yourself: point your assistant at the endpoint and sign in.
 
 - **Endpoint:** `https://mcp.podstow.app/` (streamable HTTP)
 - **Sign-in:** OAuth 2.1, with dynamic client registration
 - **Docs:** <https://podstow.com/assistants/?utm_source=github&utm_medium=readme&utm_campaign=mcp-listing>
 - **Account:** created when you first sign in. 5 articles a week are free, no card required.
+
+This repository is also a plugin. `.plugin/plugin.json` describes it, `mcp.json` adds the server to a client that installs plugins, and `skills/podstow/SKILL.md` tells an agent when to call each tool. Directories that scan a repository for this layout, such as the Grok Build Directory, list it from these files.
 
 ## What it does
 
